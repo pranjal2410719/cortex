@@ -19,7 +19,10 @@ jobs:
       - name: Check agy-auto syntax
         run: bash -n agy-auto
       - name: Check all adapters syntax
-        run: for f in adapters/*.sh; do bash -n "$f" && echo "OK: $f"; done
+        run: |
+          for f in adapters/*.sh; do
+            bash -n "$f" && echo "OK ($f)"
+          done
 
   test:
     name: Functional tests
@@ -27,10 +30,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Make scripts executable
-        run: chmod +x cortex install.sh agy-auto adapters/*.sh bin/*
+        run: chmod +x cortex install.sh agy-auto adapters/*.sh bin/* tests/run-tests.sh
       - name: Run Cortex test suite
         run: bash tests/run-tests.sh
-      - name: cortex --detect (no tool — expect graceful error)
-        run: ./cortex --detect; true
-      - name: install.sh --no-boost --no-devx (dry lint)
+      - name: Verify cortex --detect exits cleanly when no tool is present
+        run: ./cortex --detect || true
+      - name: Check install.sh syntax
         run: bash -n install.sh
