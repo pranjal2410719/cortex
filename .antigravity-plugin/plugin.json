@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "description": "Engineering discipline for Antigravity: Ponytail minimal-diff rules, GSD-Core phased delivery, Graphify AST MCP, and safety guardrails.",
   "author": "pranjal2410719",
-  "license": "MIT",
+  "license": "AGPL-3.0-or-later",
   "skills": "./plugins/dev-boost/skills",
   "rules": "./plugins/dev-boost/rules"
 }

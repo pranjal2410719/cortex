@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use Cortex in your work, please cite it using the metadata below."
+title: "Cortex: Engineering Discipline & Skills Framework for AI Coding Agents"
+version: 2.0.0
+date-released: 2026-11-27
+license: AGPL-3.0-or-later
+repository-code: "https://github.com/pranjal2410719/cortex"
+authors:
+  - alias: pranjal2410719
+    name: "Pranjal"
+keywords:
+  - ai-coding-agents
+  - software-engineering-discipline
+  - cli-wrapper
+  - ast-knowledge-graph
+  - spec-driven-development

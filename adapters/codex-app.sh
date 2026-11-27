@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (c) 2024-2026 pranjal2410719 (https://github.com/pranjal2410719/cortex)
 # Cortex adapter: codex-app (OpenAI Codex App)
 set -euo pipefail
 # Codex App runs as a GUI; cortex injects rules into the project root

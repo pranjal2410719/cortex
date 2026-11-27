@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (c) 2024-2026 pranjal2410719 (https://github.com/pranjal2410719/cortex)
 # Cortex adapter: antigravity (agy)
 # Wraps Antigravity CLI — extended from the original agy-auto with Cortex branding
 set -euo pipefail

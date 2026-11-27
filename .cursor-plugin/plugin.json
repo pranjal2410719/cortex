@@ -3,6 +3,6 @@
   "version": "2.0.0",
   "description": "Engineering discipline for Cursor: spec-first gating, minimal-diff rules, and verification before completion.",
   "author": "pranjal2410719",
-  "license": "MIT",
+  "license": "AGPL-3.0-or-later",
   "skills": "./plugins/dev-boost/skills"
 }

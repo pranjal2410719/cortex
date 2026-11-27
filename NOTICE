@@ -1,0 +1,20 @@
+Cortex — Legal Notice & Attribution
+===================================
+
+Copyright (c) 2024-2026 pranjal2410719
+Repository: https://github.com/pranjal2410719/cortex
+License: GNU Affero General Public License v3.0 (AGPL-3.0-or-later)
+
+This product includes original software, architecture, adapters,
+engineering rules, and companion tooling created by pranjal2410719:
+
+  - Universal `cortex` CLI wrapper & safety confinement layer
+  - 16-tool adapter suite (`adapters/*.sh`)
+  - Core engineering discipline rules (`core/RULES.md`)
+  - `devx` / `agy-ext` companion CLI orchestrator (`devx/`)
+  - `dev-boost` plugin bundle (`plugins/dev-boost/`)
+  - Native multi-harness plugin manifests
+
+All copies, forks, derivatives, and network-hosted deployments MUST
+retain this NOTICE file, all copyright headers, and disclose complete
+corresponding source code under the terms of AGPL-3.0.

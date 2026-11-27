@@ -6,6 +6,6 @@
     "name": "pranjal2410719"
   },
   "repository": "https://github.com/pranjal2410719/cortex",
-  "license": "MIT",
+  "license": "AGPL-3.0-or-later",
   "skills": "./plugins/dev-boost/skills"
 }

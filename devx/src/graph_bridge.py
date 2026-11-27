@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (c) 2024-2026 pranjal2410719 (https://github.com/pranjal2410719/cortex)
 """
 devx - Graphify AST Bridge
 Manages codebase knowledge graph indexing, queries, and symbol relationships.

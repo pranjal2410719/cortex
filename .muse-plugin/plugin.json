@@ -3,6 +3,6 @@
   "version": "2.0.0",
   "description": "Engineering discipline for Muse.",
   "author": "pranjal2410719",
-  "license": "MIT",
+  "license": "AGPL-3.0-or-later",
   "skills": "./plugins/dev-boost/skills"
 }

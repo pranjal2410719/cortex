@@ -65,4 +65,4 @@ chore: bump version to X.Y.Z
 
 ## License
 
-By contributing, you agree your contribution is MIT licensed.
+By contributing, you agree your contribution is licensed under the GNU Affero General Public License v3.0 (`AGPL-3.0-or-later`).

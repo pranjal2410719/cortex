@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/pranjal2410719/cortex/releases"><img src="https://img.shields.io/github/v/release/pranjal2410719/cortex?style=for-the-badge&color=6C63FF&labelColor=0d1117" alt="Release" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge&labelColor=0d1117" alt="MIT License" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-blue?style=for-the-badge&labelColor=0d1117" alt="AGPL-3.0 License" /></a>
   <img src="https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20WSL-blue?style=for-the-badge&labelColor=0d1117" alt="Platform" />
   <img src="https://img.shields.io/badge/agents-16%20supported-orange?style=for-the-badge&labelColor=0d1117" alt="16 Agents Supported" />
 </p>
@@ -203,4 +203,6 @@ cd ~/.cortex && git pull && ./install.sh
 
 ## License
 
-MIT License — see [LICENSE](LICENSE) for details.
+GNU Affero General Public License v3.0 (`AGPL-3.0-or-later`) — Copyright © 2024–2026 [pranjal2410719](https://github.com/pranjal2410719).  
+See [LICENSE](LICENSE) and [NOTICE](NOTICE) for full attribution and source-disclosure requirements.
+
