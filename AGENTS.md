@@ -4,9 +4,7 @@
 
 Cortex is a production-quality, universal wrapper that gives any AI coding tool
 a structured engineering backbone: spec → plan → implement → test → review → verify.
-
-It supports 16 tools out of the box and is designed to be the most complete
-alternative to tool-specific wrappers like Superpowers (Claude-only).
+It supports 16 tools out of the box alongside native harness plugin manifests.
 
 ## What AI Agents Working on Cortex Must Follow
 

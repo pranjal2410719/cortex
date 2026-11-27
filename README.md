@@ -1,183 +1,158 @@
 <p align="center">
   <img src="./docs/cortex-logo.svg" alt="Cortex" width="180" />
   <br />
-  <strong>cortex</strong>
+  <strong>Cortex</strong>
   <br />
-  <em>Engineering discipline for every AI coding agent.</em>
+  <em>A complete software engineering discipline &amp; skills framework for AI coding agents.</em>
 </p>
 
 <p align="center">
-  <a href="https://github.com/pranjal2410719/cortex/releases"><img src="https://img.shields.io/github/v/release/pranjal2410719/cortex?style=for-the-badge&color=6C63FF&labelColor=0d1117" alt="Version" /></a>
+  <a href="https://github.com/pranjal2410719/cortex/releases"><img src="https://img.shields.io/github/v/release/pranjal2410719/cortex?style=for-the-badge&color=6C63FF&labelColor=0d1117" alt="Release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge&labelColor=0d1117" alt="MIT License" /></a>
   <img src="https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20WSL-blue?style=for-the-badge&labelColor=0d1117" alt="Platform" />
-  <img src="https://img.shields.io/badge/tools-16%20supported-orange?style=for-the-badge&labelColor=0d1117" alt="16 tools" />
+  <img src="https://img.shields.io/badge/agents-16%20supported-orange?style=for-the-badge&labelColor=0d1117" alt="16 Agents Supported" />
 </p>
 
 ---
 
-> **Cortex wraps any AI coding tool with a structured engineering brain.**
-> Stop watching your AI hallucinate completion. Start shipping reliable code.
+**Cortex** is a complete software development methodology for your coding agents, built on top of a universal CLI wrapper, native harness plugins, persistent `.planning/` state, an AST knowledge graph, and minimal-diff engineering rules.
+
+## Table of Contents
+
+- [How It Works](#how-it-works)
+- [Getting Started](#getting-started)
+  - [Universal CLI (All 16 Tools)](#universal-cli-all-16-tools)
+  - [Supported Agents](#supported-agents)
+- [The Basic Workflow](#the-basic-workflow)
+- [What's Inside](#whats-inside)
+- [Environment Variables](#environment-variables)
+- [Philosophy](#philosophy)
+- [Contributing](#contributing)
+- [Updating](#updating)
+- [License](#license)
 
 ---
 
-## What is Cortex?
+## How It Works
 
-Most AI coding agents share the same flaw: **they write code before they think.**
+It starts from the moment you launch your coding agent. Instead of jumping straight into generating code, Cortex establishes clear engineering guardrails and context:
 
-You ask for a feature → the AI immediately generates code → bugs appear → it patches → more bugs → messy codebase.
-
-**Cortex fixes this.** It sits in front of any AI coding tool and enforces a disciplined engineering process — spec, plan, implement, test, review, verify — before it declares anything done.
-
-It doesn't make your AI smarter. It makes it **work like a senior engineer.**
-
-```
-You → cortex → [your AI tool] → disciplined code
-```
+1. **Understand & Spec** — Clarifies intent, identifies every file, caller, and test affected, and captures a persistent spec in `.planning/`.
+2. **Map Blast Radius** — Uses the Graphify Tree-Sitter AST knowledge graph (`devx graph`) so the agent knows real callers and dependencies instead of guessing.
+3. **Plan Before Coding** — Breaks non-trivial work into small, verifiable steps that survive context resets.
+4. **Minimal-Diff Implementation** — Applies the Ponytail decision ladder: reuse existing helpers, use stdlib/platform features, avoid speculative abstractions, and write the shortest working diff.
+5. **Test & Root-Cause Fix** — Requires tests for non-trivial logic and root-cause fixes across all callers for bugs.
+6. **Review & Verify** — Reviews against the spec and runs verification checks before declaring completion.
 
 ---
 
-## Supported Tools
+## Getting Started
 
-Cortex works with **16 AI coding tools** out of the box:
+### Universal CLI (All 16 Tools)
 
-| Tool | Adapter | Auto-detect |
-|------|---------|-------------|
-| **Claude Code** | `claude` | ✅ |
-| **Antigravity** | `agy` | ✅ |
-| **Codex App** | `codex` | ✅ |
-| **Codex CLI** | `codex` | ✅ |
-| **Cursor** | `cursor` | ✅ |
-| **Devin CLI** | `devin` | ✅ |
-| **Factory Droid** | `droid` | ✅ |
-| **Gemini CLI** | `gemini` | ✅ |
-| **GitHub Copilot CLI** | `gh copilot` | ✅ |
-| **Grok Build CLI** | `grok` | ✅ |
-| **Kimi Code** | `kimi` | ✅ |
-| **OpenCode** | `opencode` | ✅ |
-| **Pi** | `pi` | ✅ |
-| **Qwen Code** | `qwen` | ✅ |
-| **Hermes Agent** | `hermes` | ✅ |
-| **Muse** | `muse` | ✅ |
-
----
-
-## Quick Start
+Install Cortex once and use it with any supported AI coding agent:
 
 ```bash
-# 1. Install (one command)
 curl -fsSL https://raw.githubusercontent.com/pranjal2410719/cortex/master/install.sh | bash
+```
 
-# 2. Auto-detect your tool and run
-cd /your/project
+Ensure `~/.local/bin` is in your `PATH`:
+
+```bash
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
+```
+
+Run Cortex from any project directory:
+
+```bash
+cd /path/to/your/project
+
+# Auto-detect your installed AI coding tool
 cortex "build me an auth system"
 
-# 3. Or specify a tool explicitly
+# Or target a specific tool explicitly
 cortex --tool claude-code "refactor the payment module"
 cortex --tool gemini-cli "add API rate limiting"
 cortex --tool cursor "fix the recurring login bug"
 ```
 
-That's it. Cortex detects which AI tool you have installed and wraps it automatically.
+### Supported Agents
+
+Cortex works both as a universal CLI wrapper (`cortex --tool <name>`) and via native plugin/extension manifests included in this repository:
+
+| Agent | CLI Usage | Native Manifest / Integration |
+|---|---|---|
+| **Claude Code** | `cortex --tool claude-code` | `.claude-plugin/plugin.json` |
+| **Antigravity** | `cortex --tool antigravity` | `.antigravity-plugin/plugin.json` |
+| **Codex App** | `cortex --tool codex-app` | `.codex-plugin/plugin.json` |
+| **Codex CLI** | `cortex --tool codex-cli` | `.codex-plugin/plugin.json` |
+| **Cursor** | `cortex --tool cursor` | `.cursor-plugin/plugin.json` |
+| **Devin CLI** | `cortex --tool devin` | `.devin-plugin/plugin.json` |
+| **Factory Droid** | `cortex --tool factory-droid` | `adapters/factory-droid.sh` |
+| **Gemini CLI** | `cortex --tool gemini-cli` | `gemini-extension.json` |
+| **GitHub Copilot CLI** | `cortex --tool copilot-cli` | `adapters/copilot-cli.sh` |
+| **Grok Build CLI** | `cortex --tool grok-build` | `adapters/grok-build.sh` |
+| **Kimi Code** | `cortex --tool kimi-code` | `.kimi-plugin/plugin.json` |
+| **OpenCode** | `cortex --tool opencode` | `.opencode/INSTALL.md` |
+| **Pi** | `cortex --tool pi` | `.pi/extensions/cortex.js` |
+| **Qwen Code** | `cortex --tool qwen-code` | `adapters/qwen-code.sh` |
+| **Hermes Agent** | `cortex --tool hermes-agent` | `.hermes-plugin/plugin.json` |
+| **Muse** | `cortex --tool muse` | `.muse-plugin/plugin.json` |
+
+See [INSTALL.md](INSTALL.md) for manual installation and per-tool configuration details.
 
 ---
 
-## What Cortex Gives Every Tool
+## The Basic Workflow
 
-Regardless of which AI tool you use, Cortex enforces the same engineering process:
-
-```
-1. Understand   → Read the task. Identify every file, caller, test the change touches.
-2. Plan         → For non-trivial tasks: write a plan before writing code.
-3. Implement    → Smallest complete change. No unasked abstractions.
-4. Test         → New logic needs at least one test. Bug fix: fix root cause, not symptom.
-5. Review       → Read your own code as a reviewer would.
-6. Verify       → Run tests. Confirm it works. Then declare done.
-```
-
-This gets injected as:
-- `AGENTS.md` — for Claude Code, Antigravity, Devin, Codex
-- `CLAUDE.md` — for Claude Code specifically
-- `.cursorrules` — for Cursor
-- `GEMINI.md` — for Gemini CLI
+1. **Initialize** — Run `devx init` (optional) to scaffold `.planning/` specs and build the initial AST knowledge graph.
+2. **Launch** — Run `cortex "<task>"` inside your project. Cortex validates your project root, injects `AGENTS.md` / `CLAUDE.md` / `.cursorrules` / `GEMINI.md` if absent, and launches your agent.
+3. **Spec & Plan** — For non-trivial changes, the agent defines scope, checks callers/impact, and outlines a plan before editing files.
+4. **Implement & Test** — Changes are kept minimal and focused, paired with targeted tests or self-checks.
+5. **Review & Verify** — The agent reviews its own diff and verifies checks pass before reporting completion.
 
 ---
 
-## Why Not Just Use Superpowers?
+## What's Inside
 
-| Feature | Superpowers | **Cortex** |
-|---------|-------------|------------|
-| Structured workflow | ✅ | ✅ |
-| Multi-tool support | ❌ (Claude only) | ✅ **16 tools** |
-| Persistent planning state | ❌ | ✅ `.planning/` survives context resets |
-| AST knowledge graph | ❌ | ✅ Graphify (tree-sitter, MCP) |
-| Minimal-diff discipline | ❌ | ✅ Ponytail decision ladder |
-| Safety guardrails | ❌ | ✅ Project root confinement |
-| Auto-detect tool | ❌ | ✅ |
-| Companion CLI | ❌ | ✅ `devx` |
-| Cross-session memory | ❌ | ✅ GSD threads |
-| Spec-first gate | ❌ | ✅ SPEC.md before PLAN.md |
-| Open source (MIT) | ✅ | ✅ |
+### Core Engineering Rules (`core/RULES.md`)
+Universal rules automatically injected into projects when no rules file exists:
+- **Understand First** — Read requirements, trace callers, and verify scope before coding.
+- **Smallest Complete Change** — Reuse existing code and stdlib; skip unasked abstractions.
+- **Hard Boundaries** — Never compromise trust-boundary validation, data-loss error handling, security, or accessibility.
+- **Verification Gate** — Confirm tests and checks pass before declaring completion.
 
----
-
-## Full Feature Set
-
-### 🧠 Core: Engineering Discipline Layer
-Injected into every project — works at the prompt/rules level for any tool:
-- **Spec before code**: Forces understanding and planning before implementation
-- **Ponytail minimal-diff**: Smallest working change wins. Deletion beats addition.
-- **Root cause discipline**: Bug fix? Grep every caller, fix once in shared code.
-- **Verification gate**: Does not declare completion until tests pass.
-
-### 📊 Graphify: AST Knowledge Graph
-Built on tree-sitter. Persistent. MCP-connected.
+### Companion CLI (`devx`)
 ```bash
-devx graph update    # index your codebase
-devx graph query "Where is auth handled?"
-devx graph stats     # community detection, god nodes, blast radius
+devx doctor               # Run diagnostics across all Cortex components
+devx init [path]          # Scaffold .planning/ specs and AST index
+devx graph update         # Rebuild Tree-Sitter AST knowledge graph
+devx graph query "..."    # Query codebase symbols and relationships
+devx graph stats          # Inspect graph communities and god nodes
+devx gsd status           # Check persistent phase progress
+devx run "prompt"         # Refresh AST graph and launch Cortex
 ```
 
-### 📋 GSD: Spec-Driven Delivery
-Durable planning that survives context resets.
-```bash
-devx gsd status      # phase progress
-devx gsd phases      # list all phases
-devx init            # scaffold .planning/ for a new project
+### Bundled Productivity Suite (`plugins/dev-boost/`)
+- **GSD-Core** — Spec-driven phase planning, execution, and verification stored durably in `.planning/`.
+- **Graphify MCP** — Persistent Tree-Sitter AST knowledge graph server.
+- **Ponytail Discipline** — Minimal-diff coding rules and review workflows.
+- **Safety Guardrails** — Refuses broad roots (`/`, `/home`, `$HOME`), enforces project-root confinement, and supports sandboxed execution.
+
+### Repository Layout
+
 ```
-
-### 🔧 devx: Companion CLI
-```bash
-devx doctor          # diagnose your whole setup
-devx init [path]     # scaffold project with GSD specs + AST index
-devx graph update    # rebuild knowledge graph
-devx run "prompt"    # run with auto-injected graph + rules
-devx auto-approve    # toggle auto-approve mode
-```
-
-### 🛡️ Safety Guardrails (antigravity adapter)
-- Refuses to run from `/`, `/home`, `$HOME`
-- Directory confinement: cwd must be inside project root
-- Automatic sandboxing
-- Blocks `--dangerously-skip-permissions` unless explicitly allowed
-
----
-
-## Installation Options
-
-### Curl (recommended)
-```bash
-curl -fsSL https://raw.githubusercontent.com/pranjal2410719/cortex/master/install.sh | bash
-```
-
-### Manual
-```bash
-git clone https://github.com/pranjal2410719/cortex.git ~/cortex
-cd ~/cortex && ./install.sh
-```
-
-### Add to PATH (if needed)
-```bash
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
+cortex/
+├── cortex                  # Universal entry point (auto-detection, safety, dispatch)
+├── install.sh              # One-command installer
+├── adapters/               # Thin per-tool adapters (16 agents)
+├── core/RULES.md           # Universal engineering discipline rules
+├── devx/                   # Companion CLI (devx / agy-ext)
+├── plugins/dev-boost/      # GSD-Core, Ponytail, Graphify MCP & skills
+├── bin/                    # Utility scripts (auto-approve)
+├── portal/                 # Offline interactive developer guide
+├── tests/                  # Automated test suite
+└── docs/                   # Assets & documentation
 ```
 
 ---
@@ -185,74 +160,47 @@ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
 ## Environment Variables
 
 | Variable | Default | Description |
-|----------|---------|-------------|
-| `CORTEX_TOOL` | auto-detect | Force a specific tool |
-| `CORTEX_PROJECT_ROOT` | `$PWD` | Override project root |
-| `CORTEX_AUTO_APPROVE` | `0` | Pass auto-approve to tools that support it |
-| `CORTEX_NO_SAFETY` | `0` | Disable safety checks (not recommended) |
-| `CORTEX_NO_RULES` | `0` | Skip rule injection |
-| `CORTEX_NO_BOOTSTRAP` | `0` | Skip first-run bootstrap |
+|---|---|---|
+| `CORTEX_TOOL` | auto-detect | Pin a specific agent (`claude-code`, `cursor`, etc.) |
+| `CORTEX_PROJECT_ROOT` | `$PWD` | Override project root boundary |
+| `CORTEX_AUTO_APPROVE` | `0` | Pass auto-approve flags to tools that support them |
+| `CORTEX_NO_RULES` | `0` | Skip automatic rule injection |
+| `CORTEX_NO_SAFETY` | `0` | Disable project-root safety checks (not recommended) |
+| `CORTEX_NO_BOOTSTRAP` | `0` | Skip first-run plugin bootstrap |
 
 ---
 
-## Real Example
+## Philosophy
 
-```bash
-cd ~/projects/qrie
-cortex "Implement a reliable answer submission system that saves answers,
-        evaluates them, and sends learner events to LAM."
-```
-
-What happens:
-1. Cortex detects your installed tool (e.g. `claude-code`)
-2. Checks you're in a valid project directory (not `$HOME`)
-3. Injects `CLAUDE.md` with engineering rules if not present
-4. Wraps the prompt with spec+plan discipline
-5. The AI: understands → plans → implements → tests → reviews → verifies
-
-**Without Cortex**: AI immediately edits 8 files, forgets retry logic, no tests.  
-**With Cortex**: Incremental, tested, root-cause-driven implementation.
-
----
-
-## Project Structure
-
-```
-cortex/
-├── cortex              # Universal entry point (auto-detects tool)
-├── install.sh          # One-command installer
-├── adapters/           # Per-tool adapter scripts (16 tools)
-│   ├── claude-code.sh
-│   ├── antigravity.sh
-│   ├── gemini-cli.sh
-│   └── ... (13 more)
-├── core/
-│   └── RULES.md        # Universal engineering discipline (injected into projects)
-├── devx/               # Companion CLI (devx / agy-ext)
-├── plugins/dev-boost/  # Ponytail + GSD-Core + Graphify AST MCP
-├── bin/                # Utility scripts (auto-approve)
-├── docs/               # Documentation
-├── portal/             # Offline HTML developer guide
-└── AGENTS.md           # Rules for AI agents working on Cortex itself
-```
+- **Spec over guesswork** — Understand scope and callers before writing code.
+- **Minimal diff** — The best code is code never written; deletion beats addition.
+- **Persistent state** — Plans and decisions belong on disk (`.planning/`), not lost in context resets.
+- **Evidence over claims** — Verify tests and behavior before declaring completion.
 
 ---
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). PRs welcome for:
-- New tool adapters (add to `adapters/` + register in `cortex` binary)
-- Improved engineering rules in `core/RULES.md`
-- devx CLI improvements
+Contributions are welcome — especially new tool adapters, rule improvements, and test coverage. See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+Run the test suite before submitting a PR:
+
+```bash
+bash tests/run-tests.sh
+```
+
+---
+
+## Updating
+
+Update Cortex to the latest version by pulling and re-running the installer:
+
+```bash
+cd ~/.cortex && git pull && ./install.sh
+```
 
 ---
 
 ## License
 
-MIT © [pranjal2410719](https://github.com/pranjal2410719)
-
----
-
-<p align="center">
-  <em>Cortex doesn't make your AI smarter. It makes it work like a senior engineer.</em>
-</p>
+MIT License — see [LICENSE](LICENSE) for details.
