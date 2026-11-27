@@ -7,6 +7,7 @@
 </p>
 
 <p align="center">
+  <a href="https://cortex-seven-zeta.vercel.app/"><img src="https://img.shields.io/badge/Website-Live%20Docs-6C63FF?style=for-the-badge&logo=vercel&logoColor=white&labelColor=0d1117" alt="Live Website" /></a>
   <a href="https://github.com/pranjal2410719/cortex/releases"><img src="https://img.shields.io/github/v/release/pranjal2410719/cortex?style=for-the-badge&color=6C63FF&labelColor=0d1117" alt="Release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-blue?style=for-the-badge&labelColor=0d1117" alt="AGPL-3.0 License" /></a>
   <img src="https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20WSL-blue?style=for-the-badge&labelColor=0d1117" alt="Platform" />
