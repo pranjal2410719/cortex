@@ -1,0 +1,227 @@
+#!/usr/bin/env bash
+# cortex — Universal AI Coding Agent Wrapper
+# Gives any AI coding tool an engineering backbone:
+#   spec → plan → implement → test → review → verify
+#
+# Supported tools: claude-code, antigravity (agy), codex-app, codex-cli,
+#   cursor, devin, factory-droid, gemini-cli, copilot-cli, grok-build,
+#   kimi-code, opencode, pi, qwen-code, hermes-agent, muse
+#
+# Usage:
+#   cortex [--tool <name>] [tool-specific-args...]
+#   CORTEX_TOOL=claude-code cortex "build me an auth system"
+#   cortex --tool cursor "refactor the payment module"
+#   cortex --detect   # auto-detect which tool is installed
+
+set -euo pipefail
+
+CORTEX_VERSION="2.0.0"
+CORTEX_DIR="$(cd "$(dirname "$(realpath "$0")")" && pwd)"
+ADAPTERS_DIR="$CORTEX_DIR/adapters"
+CORE_DIR="$CORTEX_DIR/core"
+
+# ── Colors ────────────────────────────────────────────────────────────────────
+RED='\033[0;31m'; YELLOW='\033[1;33m'; GREEN='\033[0;32m'
+CYAN='\033[0;36m'; BOLD='\033[1m'; RESET='\033[0m'
+
+log()   { printf "${CYAN}[cortex]${RESET} %s\n" "$*"; }
+warn()  { printf "${YELLOW}[cortex warn]${RESET} %s\n" "$*" >&2; }
+error() { printf "${RED}[cortex error]${RESET} %s\n" "$*" >&2; exit 1; }
+ok()    { printf "${GREEN}[cortex]${RESET} %s\n" "$*"; }
+
+# ── Supported tools registry ──────────────────────────────────────────────────
+# Format: "binary_to_detect:adapter_script"
+declare -A TOOL_REGISTRY=(
+  ["claude-code"]="claude:claude-code.sh"
+  ["antigravity"]="agy:antigravity.sh"
+  ["codex-app"]="codex:codex-app.sh"
+  ["codex-cli"]="codex:codex-cli.sh"
+  ["cursor"]="cursor:cursor.sh"
+  ["devin"]="devin:devin.sh"
+  ["factory-droid"]="droid:factory-droid.sh"
+  ["gemini-cli"]="gemini:gemini-cli.sh"
+  ["copilot-cli"]="gh:copilot-cli.sh"
+  ["grok-build"]="grok:grok-build.sh"
+  ["kimi-code"]="kimi:kimi-code.sh"
+  ["opencode"]="opencode:opencode.sh"
+  ["pi"]="pi:pi.sh"
+  ["qwen-code"]="qwen:qwen-code.sh"
+  ["hermes-agent"]="hermes:hermes-agent.sh"
+  ["muse"]="muse:muse.sh"
+)
+
+# ── Auto-detect installed tool ────────────────────────────────────────────────
+detect_tool() {
+  local binaries=("claude" "agy" "codex" "cursor" "devin" "droid" "gemini" "grok" "kimi" "opencode" "pi" "qwen" "hermes" "muse")
+  local names=("claude-code" "antigravity" "codex-cli" "cursor" "devin" "factory-droid" "gemini-cli" "grok-build" "kimi-code" "opencode" "pi" "qwen-code" "hermes-agent" "muse")
+  for i in "${!binaries[@]}"; do
+    if command -v "${binaries[$i]}" &>/dev/null; then
+      echo "${names[$i]}"
+      return 0
+    fi
+  done
+  return 1
+}
+
+# ── Resolve which tool to use ─────────────────────────────────────────────────
+resolve_tool() {
+  local tool="${CORTEX_TOOL:-}"
+
+  # Explicit --tool flag
+  if [[ "${1:-}" == "--tool" ]]; then
+    tool="${2:-}"
+    shift 2 || true
+  fi
+
+  # Fallback: auto-detect
+  if [[ -z "$tool" ]]; then
+    tool="$(detect_tool)" || error "No supported AI tool found in PATH.\nInstall one of: claude, agy, codex, cursor, devin, gemini, etc.\nOr set CORTEX_TOOL=<tool-name>"
+    warn "Auto-detected tool: $tool"
+  fi
+
+  echo "$tool"
+}
+
+# ── Safety checks (shared across all adapters) ────────────────────────────────
+safety_check() {
+  local project_root="${CORTEX_PROJECT_ROOT:-${AGY_PROJECT_ROOT:-${PWD}}}"
+  project_root="$(realpath -m "$project_root")"
+  local home_real; home_real="$(realpath -m "$HOME")"
+
+  case "$project_root" in
+    /|/home|"$home_real")
+      error "Refusing broad project root: $project_root\nRun from a project directory or set CORTEX_PROJECT_ROOT=/path/to/project"
+      ;;
+  esac
+
+  if [[ ! -d "$project_root" ]]; then
+    error "Project root is not a directory: $project_root"
+  fi
+
+  local pwd_real; pwd_real="$(realpath -m "$PWD")"
+  case "$pwd_real/" in
+    "$project_root"/*) ;;
+    *)
+      error "Current directory is outside project root\n  cwd: $pwd_real\n  root: $project_root"
+      ;;
+  esac
+}
+
+# ── Inject Cortex engineering rules into the project ─────────────────────────
+inject_rules() {
+  local rules_file="$CORE_DIR/RULES.md"
+  local agents_md="AGENTS.md"
+  local claude_md="CLAUDE.md"
+  local cursor_rules=".cursorrules"
+
+  if [[ ! -f "$agents_md" && ! -f "$claude_md" && ! -f "$cursor_rules" ]]; then
+    if [[ -f "$rules_file" ]]; then
+      cp "$rules_file" AGENTS.md
+      log "Injected Cortex engineering rules → AGENTS.md"
+    fi
+  fi
+}
+
+# ── Main ──────────────────────────────────────────────────────────────────────
+main() {
+  local args=("$@")
+
+  # Special commands
+  case "${1:-}" in
+    --version|-v) echo "cortex $CORTEX_VERSION"; exit 0 ;;
+    --detect)
+      local t; t="$(detect_tool)" && ok "Detected: $t" || error "No supported tool found"
+      exit 0
+      ;;
+    --list-tools)
+      echo -e "${BOLD}Supported tools:${RESET}"
+      for tool in "${!TOOL_REGISTRY[@]}"; do echo "  • $tool"; done | sort
+      exit 0
+      ;;
+    --help|-h)
+      cat <<EOF
+${BOLD}cortex${RESET} v${CORTEX_VERSION} — Universal AI Coding Agent Wrapper
+
+${BOLD}Usage:${RESET}
+  cortex [OPTIONS] [tool-args...]
+  CORTEX_TOOL=<tool> cortex [tool-args...]
+
+${BOLD}Options:${RESET}
+  --tool <name>     Specify AI tool to use
+  --detect          Auto-detect installed tool
+  --list-tools      List all supported tools
+  --inject-rules    Inject Cortex rules into current project
+  --version         Print version
+  --help            This help
+
+${BOLD}Supported tools:${RESET}
+  claude-code  antigravity  codex-app  codex-cli  cursor  devin
+  factory-droid  gemini-cli  copilot-cli  grok-build  kimi-code
+  opencode  pi  qwen-code  hermes-agent  muse
+
+${BOLD}Environment:${RESET}
+  CORTEX_TOOL=<name>          Override tool selection
+  CORTEX_PROJECT_ROOT=<path>  Override project root (default: \$PWD)
+  CORTEX_NO_SAFETY=1          Disable safety checks (not recommended)
+  CORTEX_NO_RULES=1           Skip rule injection
+  CORTEX_AUTO_APPROVE=1       Pass auto-approve to supported tools
+
+${BOLD}Examples:${RESET}
+  cortex "build me an auth system"
+  cortex --tool cursor "refactor payment module"
+  CORTEX_TOOL=gemini-cli cortex "add API rate limiting"
+  cortex --inject-rules
+EOF
+      exit 0
+      ;;
+    --inject-rules)
+      inject_rules
+      exit 0
+      ;;
+  esac
+
+  # Resolve tool (--tool flag > CORTEX_TOOL env > auto-detect)
+  local tool=""
+  if [[ "${1:-}" == "--tool" ]]; then
+    tool="${2:-}"
+    shift 2 || error "--tool requires a tool name"
+    args=("$@")
+  elif [[ -n "${CORTEX_TOOL:-}" ]]; then
+    tool="$CORTEX_TOOL"
+  else
+    tool="$(detect_tool 2>/dev/null || true)"
+  fi
+
+  if [[ -z "$tool" ]]; then
+    tool="$(detect_tool)" || error "No tool specified or detected. Use --tool <name> or set CORTEX_TOOL."
+  fi
+
+  # Validate tool
+  if [[ -z "${TOOL_REGISTRY[$tool]:-}" ]]; then
+    error "Unknown tool: '$tool'\nRun 'cortex --list-tools' to see supported tools."
+  fi
+
+  local adapter_script="${TOOL_REGISTRY[$tool]#*:}"
+  local adapter_path="$ADAPTERS_DIR/$adapter_script"
+
+  if [[ ! -x "$adapter_path" ]]; then
+    error "Adapter not found or not executable: $adapter_path"
+  fi
+
+  # Safety checks
+  if [[ "${CORTEX_NO_SAFETY:-0}" != "1" ]]; then
+    safety_check
+  fi
+
+  # Inject rules if not present
+  if [[ "${CORTEX_NO_RULES:-0}" != "1" ]]; then
+    inject_rules
+  fi
+
+  log "Using tool: ${BOLD}$tool${RESET}"
+
+  # Delegate to adapter
+  exec "$adapter_path" "${args[@]}"
+}
+
+main "$@"

@@ -1,0 +1,30 @@
+{
+  "name": "@pranjal2410719/cortex",
+  "version": "2.0.0",
+  "description": "Universal engineering discipline wrapper & skills framework for 16+ AI coding agents (Claude Code, Antigravity, Codex, Cursor, Gemini CLI, Devin, OpenCode, and more).",
+  "main": "cortex",
+  "bin": {
+    "cortex": "./cortex"
+  },
+  "scripts": {
+    "test": "bash tests/run-tests.sh"
+  },
+  "keywords": [
+    "ai-coding",
+    "agent-skills",
+    "claude-code",
+    "antigravity",
+    "cursor",
+    "codex",
+    "gemini-cli",
+    "engineering-discipline",
+    "gsd",
+    "graphify"
+  ],
+  "author": "pranjal2410719",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pranjal2410719/cortex.git"
+  }
+}

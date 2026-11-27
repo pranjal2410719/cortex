@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  lint:
+    name: Shell syntax check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check cortex binary syntax
+        run: bash -n cortex
+      - name: Check install.sh syntax
+        run: bash -n install.sh
+      - name: Check agy-auto syntax
+        run: bash -n agy-auto
+      - name: Check all adapters syntax
+        run: for f in adapters/*.sh; do bash -n "$f" && echo "OK: $f"; done
+
+  test:
+    name: Functional tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make scripts executable
+        run: chmod +x cortex install.sh agy-auto adapters/*.sh bin/*
+      - name: Run Cortex test suite
+        run: bash tests/run-tests.sh
+      - name: cortex --detect (no tool — expect graceful error)
+        run: ./cortex --detect; true
+      - name: install.sh --no-boost --no-devx (dry lint)
+        run: bash -n install.sh

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" width="240" height="80" fill="none">
+  <defs>
+    <linearGradient id="cortexGrad" x1="0" y1="0" x2="240" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6C63FF"/>
+      <stop offset="50%" stop-color="#00D2FF"/>
+      <stop offset="100%" stop-color="#38EF7D"/>
+    </linearGradient>
+  </defs>
+  <!-- Neural hexagon node -->
+  <polygon points="40,12 64,26 64,54 40,68 16,54 16,26" stroke="url(#cortexGrad)" stroke-width="3" fill="#0D1117"/>
+  <circle cx="40" cy="40" r="8" fill="url(#cortexGrad)"/>
+  <line x1="40" y1="12" x2="40" y2="32" stroke="url(#cortexGrad)" stroke-width="2"/>
+  <line x1="64" y1="54" x2="47" y2="44" stroke="url(#cortexGrad)" stroke-width="2"/>
+  <line x1="16" y1="54" x2="33" y2="44" stroke="url(#cortexGrad)" stroke-width="2"/>
+  <!-- Wordmark -->
+  <text x="82" y="49" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="32" font-weight="700" fill="#F0F6FC" letter-spacing="2">CORTEX</text>
+</svg>

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Cortex adapter: Pi (Inflection AI coding agent)
+set -euo pipefail
+
+PI_BIN="${PI_BIN:-$(which pi 2>/dev/null || echo "")}"
+[[ -x "$PI_BIN" ]] || { echo "cortex/pi: 'pi' not found in PATH" >&2; exit 127; }
+
+CORTEX_DIR="$(cd "$(dirname "$(realpath "$0")")/.." && pwd)"
+if [[ ! -f "AGENTS.md" ]]; then
+  [[ -f "$CORTEX_DIR/core/RULES.md" ]] && cp "$CORTEX_DIR/core/RULES.md" AGENTS.md
+fi
+
+exec "$PI_BIN" "$@"

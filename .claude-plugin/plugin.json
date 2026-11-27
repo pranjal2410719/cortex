@@ -1,0 +1,11 @@
+{
+  "name": "cortex",
+  "version": "2.0.0",
+  "description": "Engineering discipline for every AI coding agent: spec-first gating, persistent .planning/ state, Graphify AST knowledge graph, and Ponytail minimal-diff rules.",
+  "author": {
+    "name": "pranjal2410719"
+  },
+  "repository": "https://github.com/pranjal2410719/cortex",
+  "license": "MIT",
+  "skills": "./plugins/dev-boost/skills"
+}

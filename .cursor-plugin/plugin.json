@@ -1,0 +1,8 @@
+{
+  "name": "cortex",
+  "version": "2.0.0",
+  "description": "Engineering discipline for Cursor: spec-first gating, minimal-diff rules, and verification before completion.",
+  "author": "pranjal2410719",
+  "license": "MIT",
+  "skills": "./plugins/dev-boost/skills"
+}

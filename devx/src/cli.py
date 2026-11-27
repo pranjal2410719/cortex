@@ -21,11 +21,17 @@ from devx.src.graph_bridge import (
 from devx.src.gsd_bridge import print_gsd_status, list_phases
 from devx.src.doctor import run_doctor
 
-AGY_AUTO_BIN = os.environ.get("AGY_AUTO_BIN") or shutil.which("agy-auto") or str(Path.home() / ".local" / "bin" / "agy-auto")
+AGY_AUTO_BIN = (
+    os.environ.get("CORTEX_BIN")
+    or os.environ.get("AGY_AUTO_BIN")
+    or shutil.which("cortex")
+    or shutil.which("agy-auto")
+    or str(Path.home() / ".local" / "bin" / "cortex")
+)
 
 BANNER = r"""
-\033[1;34m  ⚡ DEVX // DEVELOPER SUPERCHARGER\033[0m
-\033[0;35m  Ponytail Minimal Diff · Graphify AST Graph · GSD Phased Loop · agy-auto\033[0m
+\033[1;34m  ⚡ DEVX // CORTEX ORCHESTRATOR\033[0m
+\033[0;35m  Ponytail Minimal Diff · Graphify AST Graph · GSD Phased Loop · Cortex\033[0m
 """
 
 def print_banner():

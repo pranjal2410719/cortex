@@ -1,267 +1,258 @@
-# agy-tools
+<p align="center">
+  <img src="./docs/cortex-logo.svg" alt="Cortex" width="180" />
+  <br />
+  <strong>cortex</strong>
+  <br />
+  <em>Engineering discipline for every AI coding agent.</em>
+</p>
 
-> Safety wrapper and bundled productivity suite (`dev-boost`, `/boost`, `devx`, and portal) for the [Antigravity CLI (agy)](https://github.com/antigravity-ai/agy)
+<p align="center">
+  <a href="https://github.com/pranjal2410719/cortex/releases"><img src="https://img.shields.io/github/v/release/pranjal2410719/cortex?style=for-the-badge&color=6C63FF&labelColor=0d1117" alt="Version" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge&labelColor=0d1117" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20WSL-blue?style=for-the-badge&labelColor=0d1117" alt="Platform" />
+  <img src="https://img.shields.io/badge/tools-16%20supported-orange?style=for-the-badge&labelColor=0d1117" alt="16 tools" />
+</p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Shell: Bash](https://img.shields.io/badge/shell-bash-green.svg)]()
-[![Platform: Linux/macOS/WSL](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20WSL-blue.svg)]()
+---
 
-## Overview
+> **Cortex wraps any AI coding tool with a structured engineering brain.**
+> Stop watching your AI hallucinate completion. Start shipping reliable code.
 
-`agy-tools` provides a secure wrapper script (`agy-auto`) that adds essential safety guardrails around the Antigravity CLI (`agy`). It enforces project boundaries, enables sandboxing by default, and prevents accidental execution in unsafe contexts.
+---
 
-### Why use agy-auto?
+## What is Cortex?
 
-| Without agy-auto | With agy-auto |
-|------------------|---------------|
-| Runs from any directory | Refuses `/`, `/home`, `$HOME` |
-| No sandbox by default | Auto-enables `--sandbox --add-dir` |
-| No directory confinement | Ensures cwd ⊆ project root |
-| `--dangerously-skip-permissions` works | Blocked unless `AGY_ALLOW_DANGEROUS_SKIP=1` |
-| Hardcoded binary path | Flexible detection (env → PATH → relative) |
+Most AI coding agents share the same flaw: **they write code before they think.**
+
+You ask for a feature → the AI immediately generates code → bugs appear → it patches → more bugs → messy codebase.
+
+**Cortex fixes this.** It sits in front of any AI coding tool and enforces a disciplined engineering process — spec, plan, implement, test, review, verify — before it declares anything done.
+
+It doesn't make your AI smarter. It makes it **work like a senior engineer.**
+
+```
+You → cortex → [your AI tool] → disciplined code
+```
+
+---
+
+## Supported Tools
+
+Cortex works with **16 AI coding tools** out of the box:
+
+| Tool | Adapter | Auto-detect |
+|------|---------|-------------|
+| **Claude Code** | `claude` | ✅ |
+| **Antigravity** | `agy` | ✅ |
+| **Codex App** | `codex` | ✅ |
+| **Codex CLI** | `codex` | ✅ |
+| **Cursor** | `cursor` | ✅ |
+| **Devin CLI** | `devin` | ✅ |
+| **Factory Droid** | `droid` | ✅ |
+| **Gemini CLI** | `gemini` | ✅ |
+| **GitHub Copilot CLI** | `gh copilot` | ✅ |
+| **Grok Build CLI** | `grok` | ✅ |
+| **Kimi Code** | `kimi` | ✅ |
+| **OpenCode** | `opencode` | ✅ |
+| **Pi** | `pi` | ✅ |
+| **Qwen Code** | `qwen` | ✅ |
+| **Hermes Agent** | `hermes` | ✅ |
+| **Muse** | `muse` | ✅ |
+
+---
 
 ## Quick Start
 
 ```bash
-# 1. Clone
-git clone https://github.com/pranjal2410719/agy-tools.git ~/agy-tools
+# 1. Install (one command)
+curl -fsSL https://raw.githubusercontent.com/pranjal2410719/cortex/master/install.sh | bash
 
-# 2. Install agy binary (one-time)
-curl -fsSL https://github.com/antigravity-ai/agy/releases/latest/download/agy-linux-amd64 -o /tmp/agy
-sudo mv /tmp/agy /usr/local/bin/agy
-chmod +x /usr/local/bin/agy
-
-# 3. Install wrapper + all bundled utility tools (dev-boost, /boost, devx, graphify)
-cd ~/agy-tools && ./install.sh
-
-# 4. Verify environment and use from any project
-devx doctor
+# 2. Auto-detect your tool and run
 cd /your/project
-agy-auto "your prompt"
+cortex "build me an auth system"
+
+# 3. Or specify a tool explicitly
+cortex --tool claude-code "refactor the payment module"
+cortex --tool gemini-cli "add API rate limiting"
+cortex --tool cursor "fix the recurring login bug"
 ```
 
-> Note: Even if someone only symlinks `agy-auto`, the wrapper auto-bootstraps `dev-boost`, `/boost`, and `devx` on first run (set `AGY_NO_BOOTSTRAP=1` to disable).
-
-## Files in This Repository
-
-| File / Directory | Description |
-|------------------|-------------|
-| `agy-auto` | Main safety wrapper script (auto-bootstraps bundled tools on first run) |
-| `install.sh` | One-command installer for `agy-auto`, `devx`/`agy-ext`, `dev-boost`, and `graphify` venv |
-| `plugins/dev-boost/` | Global Antigravity plugin: Ponytail rules, GSD-Core, Graphify AST MCP, and `/boost` skill |
-| `devx/` | Companion CLI orchestrator (`devx` / `agy-ext`: `init`, `graph`, `gsd`, `doctor`, `run`) |
-| `portal/` | Interactive static web guide (`portal/index.html`) |
-| `INSTALL.md` | Detailed installation guide |
-| `MASTER_SETUP_PROMPT.md` | AI-agent-ready setup prompt |
-| `README.md` | This file |
-| `LICENSE` | MIT license |
-| `CHANGELOG.md` | Version history |
-| `CONTRIBUTING.md` | Contribution guidelines |
-
-## Features
-
-### Project Root Validation
-Prevents execution from dangerous locations:
-- `/` (root filesystem)
-- `/home` (all users)
-- `$HOME` (user home directory)
-
-```
-$ cd /home && agy-auto --help
-agy-auto: refusing broad project root: /home
-agy-auto: run from a project directory or set AGY_PROJECT_ROOT=/path/to/project
-```
-
-### Automatic Sandboxing
-Every command runs with:
-```bash
---sandbox --add-dir "$PROJECT_ROOT"
-```
-
-### Directory Confinement
-Ensures current working directory is within the project root:
-```
-$ cd /tmp && AGY_PROJECT_ROOT=~/project agy-auto --help
-agy-auto: current directory is outside project root
-  cwd:          /tmp
-  project root: /home/user/project
-```
-
-### Permission Guard & Auto-Approve
-Blocks `--dangerously-skip-permissions` by default unless explicitly permitted:
-```bash
-# Blocked by default
-agy-auto --dangerously-skip-permissions "prompt"
-
-# Auto-approve mode: approves all tool permissions without prompting
-agy-auto --auto-approve "prompt"
-# OR using the standalone binary
-auto-approve "prompt"
-# OR via devx
-devx run --auto-approve "prompt"
-# OR with env var
-AGY_ALLOW_DANGEROUS_SKIP=1 agy-auto "prompt"
-```
-
-Inside an active conversation, run `/auto-approve` to instruct the agent to run autonomously without pausing for tool approval confirmations.
-
-> **How Worker Auto-Approve Works:** When auto-approve mode is active, `agy-auto` injects both `--dangerously-skip-permissions` (pre-approving tool execution and MCP commands) and `--mode accept-edits` (pre-approving all file `Create`, `Edit`, and `Patch` operations). This guarantees that background worker subagents (such as `DeepCoderWorkerL0`) never get blocked waiting for interactive `ctrl+k approve` confirmations.
-
-### Flexible Binary Detection
-The wrapper finds `agy` in priority order:
-1. `AGY_BIN` environment variable
-2. `which agy` (PATH lookup)
-3. Relative to wrapper: `$(dirname "$0")/agy`
-
-## Configuration
-
-### Environment Variables
-
-| Variable | Required | Default | Description |
-|----------|----------|---------|-------------|
-| `AGY_BIN` | No | Auto-detected | Path to agy binary |
-| `AGY_PROJECT_ROOT` | No | `$PWD` | Project root directory |
-| `AGY_ALLOW_DANGEROUS_SKIP` | No | `0` | Allow `--dangerously-skip-permissions` |
-
-### Shell Configuration (Optional)
-
-Add to `~/.bashrc`, `~/.zshrc`, or `~/.profile`:
-
-```bash
-# If agy is not in PATH
-export AGY_BIN=/usr/local/bin/agy
-
-# Enable dangerous skip globally (not recommended)
-# export AGY_ALLOW_DANGEROUS_SKIP=1
-
-# Default project root (optional)
-# export AGY_PROJECT_ROOT=/path/to/default/project
-```
-
-## Usage Examples
-
-### Basic Usage
-```bash
-cd /my/project
-agy-auto "refactor the user service"
-```
-
-### With Model Selection
-```bash
-agy-auto --model gpt-4 --effort high "complex task"
-```
-
-### Continue Previous Conversation
-```bash
-agy-auto --continue
-agy-auto --conversation abc-123-def
-```
-
-### Interactive Mode
-```bash
-agy-auto -i
-agy-auto --prompt-interactive "start with this"
-```
-
-### Print Mode (Non-interactive)
-```bash
-agy-auto -p "one-shot prompt"
-agy-auto --print --output-format json "structured output"
-```
-
-### With Explicit Project Root
-```bash
-AGY_PROJECT_ROOT=/home/user/my-project agy-auto "prompt"
-```
-
-### Dangerous Skip (Use with Caution)
-```bash
-AGY_ALLOW_DANGEROUS_SKIP=1 agy-auto --dangerously-skip-permissions "prompt"
-```
-
-## Project Structure Recommendation
-
-```
-your-project/
-├── agy-auto          # Symlink or copy of wrapper
-├── agy               # Binary (if not in PATH)
-├── .agy/             # Project config (optional)
-├── src/              # Your source code
-├── tests/            # Tests
-└── README.md         # Your project docs
-```
-
-## Installation Methods
-
-### Method 1: System-wide (Recommended)
-```bash
-git clone https://github.com/pranjal2410719/agy-tools.git ~/agy-tools
-sudo ln -sf ~/agy-tools/agy-auto /usr/local/bin/agy-auto
-# Install agy to /usr/local/bin/agy
-```
-
-### Method 2: User-local
-```bash
-git clone https://github.com/pranjal2410719/agy-tools.git ~/agy-tools
-mkdir -p ~/.local/bin
-ln -sf ~/agy-tools/agy-auto ~/.local/bin/agy-auto
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
-source ~/.bashrc
-```
-
-### Method 3: Project-local (No PATH required)
-```bash
-# In each project
-curl -fsSL https://raw.githubusercontent.com/pranjal2410719/agy-tools/main/agy-auto -o agy-auto
-chmod +x agy-auto
-# Place agy binary next to it or set AGY_BIN
-./agy-auto "prompt"
-```
-
-### Method 4: AI-Agent Automated Setup
-Use the [`MASTER_SETUP_PROMPT.md`](MASTER_SETUP_PROMPT.md) with any AI agent.
-
-## Troubleshooting
-
-| Error | Cause | Fix |
-|-------|-------|-----|
-| `could not find agy binary` | agy not in PATH, AGY_BIN not set | Install agy to PATH or `export AGY_BIN=/path/to/agy` |
-| `refusing broad project root` | Running from `/`, `/home`, `$HOME` | `cd /your/project` or set `AGY_PROJECT_ROOT` |
-| `current directory is outside project root` | cwd not in project root | `cd` into project or set `AGY_PROJECT_ROOT` |
-| `Permission denied` | Wrapper not executable | `chmod +x agy-auto` |
-| `Antigravity CLI is not executable` | agy binary not executable | `chmod +x /path/to/agy` |
-
-## Requirements
-
-- **Bash** 4.0+ (Linux, macOS, WSL)
-- **realpath** command (coreutils)
-- **agy** binary (Antigravity CLI)
-
-## Compatibility
-
-| OS | Status |
-|----|--------|
-| Linux (glibc) | ✅ Tested |
-| macOS (Darwin) | ✅ Compatible |
-| WSL 1/2 | ✅ Compatible |
-| FreeBSD | ⚠️ Untested |
-| Windows (native) | ❌ Use WSL |
-
-## Related Projects
-
-- [Antigravity CLI (agy)](https://github.com/antigravity-ai/agy) - The CLI this wraps
-- [Agent Manager](https://github.com/kilocode/agent-manager) - Multi-agent orchestration
-
-## License
-
-MIT License - see [LICENSE](LICENSE) for details.
-
-## Support
-
-- **Issues**: [GitHub Issues](https://github.com/pranjal2410719/agy-tools/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/pranjal2410719/agy-tools/discussions)
-- **agy CLI Issues**: [antigravity-ai/agy](https://github.com/antigravity-ai/agy/issues)
+That's it. Cortex detects which AI tool you have installed and wraps it automatically.
 
 ---
 
-**Made with ❤️ for safer AI-assisted development**
+## What Cortex Gives Every Tool
+
+Regardless of which AI tool you use, Cortex enforces the same engineering process:
+
+```
+1. Understand   → Read the task. Identify every file, caller, test the change touches.
+2. Plan         → For non-trivial tasks: write a plan before writing code.
+3. Implement    → Smallest complete change. No unasked abstractions.
+4. Test         → New logic needs at least one test. Bug fix: fix root cause, not symptom.
+5. Review       → Read your own code as a reviewer would.
+6. Verify       → Run tests. Confirm it works. Then declare done.
+```
+
+This gets injected as:
+- `AGENTS.md` — for Claude Code, Antigravity, Devin, Codex
+- `CLAUDE.md` — for Claude Code specifically
+- `.cursorrules` — for Cursor
+- `GEMINI.md` — for Gemini CLI
+
+---
+
+## Why Not Just Use Superpowers?
+
+| Feature | Superpowers | **Cortex** |
+|---------|-------------|------------|
+| Structured workflow | ✅ | ✅ |
+| Multi-tool support | ❌ (Claude only) | ✅ **16 tools** |
+| Persistent planning state | ❌ | ✅ `.planning/` survives context resets |
+| AST knowledge graph | ❌ | ✅ Graphify (tree-sitter, MCP) |
+| Minimal-diff discipline | ❌ | ✅ Ponytail decision ladder |
+| Safety guardrails | ❌ | ✅ Project root confinement |
+| Auto-detect tool | ❌ | ✅ |
+| Companion CLI | ❌ | ✅ `devx` |
+| Cross-session memory | ❌ | ✅ GSD threads |
+| Spec-first gate | ❌ | ✅ SPEC.md before PLAN.md |
+| Open source (MIT) | ✅ | ✅ |
+
+---
+
+## Full Feature Set
+
+### 🧠 Core: Engineering Discipline Layer
+Injected into every project — works at the prompt/rules level for any tool:
+- **Spec before code**: Forces understanding and planning before implementation
+- **Ponytail minimal-diff**: Smallest working change wins. Deletion beats addition.
+- **Root cause discipline**: Bug fix? Grep every caller, fix once in shared code.
+- **Verification gate**: Does not declare completion until tests pass.
+
+### 📊 Graphify: AST Knowledge Graph
+Built on tree-sitter. Persistent. MCP-connected.
+```bash
+devx graph update    # index your codebase
+devx graph query "Where is auth handled?"
+devx graph stats     # community detection, god nodes, blast radius
+```
+
+### 📋 GSD: Spec-Driven Delivery
+Durable planning that survives context resets.
+```bash
+devx gsd status      # phase progress
+devx gsd phases      # list all phases
+devx init            # scaffold .planning/ for a new project
+```
+
+### 🔧 devx: Companion CLI
+```bash
+devx doctor          # diagnose your whole setup
+devx init [path]     # scaffold project with GSD specs + AST index
+devx graph update    # rebuild knowledge graph
+devx run "prompt"    # run with auto-injected graph + rules
+devx auto-approve    # toggle auto-approve mode
+```
+
+### 🛡️ Safety Guardrails (antigravity adapter)
+- Refuses to run from `/`, `/home`, `$HOME`
+- Directory confinement: cwd must be inside project root
+- Automatic sandboxing
+- Blocks `--dangerously-skip-permissions` unless explicitly allowed
+
+---
+
+## Installation Options
+
+### Curl (recommended)
+```bash
+curl -fsSL https://raw.githubusercontent.com/pranjal2410719/cortex/master/install.sh | bash
+```
+
+### Manual
+```bash
+git clone https://github.com/pranjal2410719/cortex.git ~/cortex
+cd ~/cortex && ./install.sh
+```
+
+### Add to PATH (if needed)
+```bash
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
+```
+
+---
+
+## Environment Variables
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `CORTEX_TOOL` | auto-detect | Force a specific tool |
+| `CORTEX_PROJECT_ROOT` | `$PWD` | Override project root |
+| `CORTEX_AUTO_APPROVE` | `0` | Pass auto-approve to tools that support it |
+| `CORTEX_NO_SAFETY` | `0` | Disable safety checks (not recommended) |
+| `CORTEX_NO_RULES` | `0` | Skip rule injection |
+| `CORTEX_NO_BOOTSTRAP` | `0` | Skip first-run bootstrap |
+
+---
+
+## Real Example
+
+```bash
+cd ~/projects/qrie
+cortex "Implement a reliable answer submission system that saves answers,
+        evaluates them, and sends learner events to LAM."
+```
+
+What happens:
+1. Cortex detects your installed tool (e.g. `claude-code`)
+2. Checks you're in a valid project directory (not `$HOME`)
+3. Injects `CLAUDE.md` with engineering rules if not present
+4. Wraps the prompt with spec+plan discipline
+5. The AI: understands → plans → implements → tests → reviews → verifies
+
+**Without Cortex**: AI immediately edits 8 files, forgets retry logic, no tests.  
+**With Cortex**: Incremental, tested, root-cause-driven implementation.
+
+---
+
+## Project Structure
+
+```
+cortex/
+├── cortex              # Universal entry point (auto-detects tool)
+├── install.sh          # One-command installer
+├── adapters/           # Per-tool adapter scripts (16 tools)
+│   ├── claude-code.sh
+│   ├── antigravity.sh
+│   ├── gemini-cli.sh
+│   └── ... (13 more)
+├── core/
+│   └── RULES.md        # Universal engineering discipline (injected into projects)
+├── devx/               # Companion CLI (devx / agy-ext)
+├── plugins/dev-boost/  # Ponytail + GSD-Core + Graphify AST MCP
+├── bin/                # Utility scripts (auto-approve)
+├── docs/               # Documentation
+├── portal/             # Offline HTML developer guide
+└── AGENTS.md           # Rules for AI agents working on Cortex itself
+```
+
+---
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). PRs welcome for:
+- New tool adapters (add to `adapters/` + register in `cortex` binary)
+- Improved engineering rules in `core/RULES.md`
+- devx CLI improvements
+
+---
+
+## License
+
+MIT © [pranjal2410719](https://github.com/pranjal2410719)
+
+---
+
+<p align="center">
+  <em>Cortex doesn't make your AI smarter. It makes it work like a senior engineer.</em>
+</p>

@@ -1,0 +1,6 @@
+{
+  "name": "cortex",
+  "version": "2.0.0",
+  "description": "Cortex engineering discipline, spec-driven delivery, and minimal-diff rules for Gemini CLI.",
+  "contextFileName": "core/RULES.md"
+}

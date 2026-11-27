@@ -5,38 +5,50 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.1.0] - 2026-11-26
+---
+
+## [2.0.0] - 2026-11-27
+
+### 🚀 Major Release: Cortex — Universal Multi-Tool Wrapper
+
+**Complete rebrand and architectural overhaul from `agy-tools` to `cortex`.**
 
 ### Added
-- **Bundled Productivity Suite**: Integrated `plugins/dev-boost` with Ponytail minimal-diff rules, GSD-Core spec-driven delivery, and Graphify AST Knowledge Graph MCP server.
-- **Top-Level Slash Commands**: Added clean, un-prefixed `/boost` and `/auto-approve` skills exposed directly in `~/.gemini/skills/`.
-- **Auto-Approve Tooling**:
-  - `auto-approve` standalone CLI shortcut.
-  - `--auto-approve` / `auto-approve` flag and subcommand for `agy-auto`.
-  - `devx auto-approve` and `devx run --auto-approve` commands.
-- **Companion CLI (`devx` / `agy-ext`)**:
-  - `devx doctor`: System diagnostics across all 5 suite components.
-  - `devx init`: Project scaffolding with GSD specs (`.planning/`) and AST index.
-  - `devx graph`: Query and manage codebase AST knowledge graphs.
-  - `devx gsd`: Phased delivery status and progress tracking.
-- **Automated Installer & First-Run Bootstrap**:
-  - `install.sh`: One-command setup for binaries, plugin, venv, and MCP configuration.
-  - `agy-auto` auto-bootstraps missing tools on first run (`AGY_NO_BOOTSTRAP=1` to disable).
-- **Interactive Portal Guide**: Offline developer portal in `portal/index.html`.
-- **Master Prompts**: Added dedicated Master Update Prompt and Fresh Setup Prompt in `MASTER_SETUP_PROMPT.md`.
+- **Universal `cortex` binary** — single entry point for all 16 supported AI coding tools.
+- **Multi-tool adapter layer** (`adapters/`) — per-tool scripts for:
+  - Claude Code, Antigravity (agy), Codex App, Codex CLI, Cursor, Devin CLI,
+    Factory Droid, Gemini CLI, GitHub Copilot CLI, Grok Build CLI, Kimi Code,
+    OpenCode, Pi, Qwen Code, Hermes Agent, Muse.
+- **Auto-detect** — `cortex` automatically detects which AI tool is installed.
+- **Universal rule injection** — `core/RULES.md` injected as AGENTS.md / CLAUDE.md / .cursorrules per tool.
+- **`cortex --detect`** — print the auto-detected tool.
+- **`cortex --list-tools`** — print all supported tools.
+- **Environment variable control**: `CORTEX_TOOL`, `CORTEX_PROJECT_ROOT`, `CORTEX_AUTO_APPROVE`, etc.
+- **Backward compatibility**: `agy-auto` still linked and functional.
 
 ### Changed
-- Swapped hardcoded paths in `devx` with dynamic `$HOME` and `PATH` detection.
-- Updated `INSTALL.md` and `README.md` with complete documentation of the full suite.
+- Installer rewritten to link `cortex` as the primary binary.
+- README completely rewritten with production-quality documentation.
+- All adapters made executable and registered in the universal tool registry.
+
+---
+
+## [1.1.0] - 2026-11-26
+
+### Added (agy-tools era)
+- Bundled Productivity Suite: `dev-boost` plugin with Ponytail, GSD-Core, Graphify AST MCP.
+- `/boost` and `/auto-approve` skills.
+- Auto-Approve tooling: `auto-approve` CLI, `--auto-approve` flag.
+- Companion CLI (`devx` / `agy-ext`): `doctor`, `init`, `graph`, `gsd`.
+- Automated installer with first-run bootstrap.
+- Interactive Portal Guide (`portal/index.html`).
 
 ---
 
 ## [1.0.0] - 2024-11-14
 
 ### Added
-- Initial public release of `agy-auto` safety wrapper script.
+- Initial release: `agy-auto` safety wrapper for Antigravity CLI.
 - Project root validation (refuses `/`, `/home`, `$HOME`).
-- Directory confinement (ensures cwd is within project root).
-- Automatic sandboxing (`--sandbox --add-dir`).
-- Permission guard for `--dangerously-skip-permissions`.
-- Initial documentation and MIT License.
+- Directory confinement.
+- Automatic sandboxing.
