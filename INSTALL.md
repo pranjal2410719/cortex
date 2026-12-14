@@ -1,12 +1,34 @@
-# Installing Cortex
+# Installing & Setting Up Cortex
 
-Cortex supports two installation modes:
-1. **Universal CLI Wrapper (`cortex`)** — wraps all 16 tools with a single command + safety guardrails + rule injection.
+Cortex is a universal engineering discipline wrapper, 147-skill super-pack, and persistent `.planning/` + AST knowledge graph (`devx`) suite for **16+ AI coding agents**.
+
+It supports two installation modes:
+1. **Universal CLI Wrapper (`cortex`)** — wraps all 16 tools with a single command, safety guardrails, and automatic rule injection.
 2. **Native Plugin / Extension** — install directly inside your favorite AI coding harness.
 
 ---
 
-## 1. Universal CLI Installation (Recommended)
+## 1. Quick Install (Recommended)
+
+Run the one-line installer on Linux, macOS, or WSL:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/pranjal2410719/cortex/master/install.sh | bash
+```
+
+Ensure `~/.local/bin` is in your `PATH`:
+
+```bash
+# Bash
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
+
+# Zsh
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc
+```
+
+---
+
+## 2. Manual Clone & Install
 
 ```bash
 git clone https://github.com/pranjal2410719/cortex.git ~/.cortex
@@ -14,13 +36,9 @@ cd ~/.cortex
 ./install.sh
 ```
 
-Add `~/.local/bin` to your `PATH` if not already present:
+---
 
-```bash
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
-```
-
-Verify installation:
+## 3. Verify Installation
 
 ```bash
 cortex --version
@@ -31,7 +49,26 @@ devx doctor
 
 ---
 
-## 2. Per-Tool Native & Wrapper Usage
+## 4. First-Time Project Setup
+
+Inside any repository you want to work on:
+
+```bash
+cd /path/to/your/project
+
+# Optional: initialize .planning/ specs and build the Tree-Sitter AST graph
+devx init
+
+# Auto-detect your installed AI coding agent and launch with Cortex rules
+cortex "build me an auth system"
+
+# Or target a specific tool explicitly
+cortex --tool claude-code "refactor the payment module"
+```
+
+---
+
+## 5. Per-Tool Native & Wrapper Usage
 
 | Tool | Wrapper Command | Native Manifest Included |
 |------|----------------|--------------------------|
@@ -54,10 +91,27 @@ devx doctor
 
 ---
 
-## 3. Flags & Environment Variables
+## 6. Flags & Environment Variables
 
-- `CORTEX_TOOL=<name>`: Pin a default tool
-- `CORTEX_PROJECT_ROOT=<path>`: Override project root
+- `CORTEX_TOOL=<name>`: Pin a default tool (e.g., `claude-code`, `cursor`, `gemini-cli`)
+- `CORTEX_PROJECT_ROOT=<path>`: Override project root boundary
 - `CORTEX_AUTO_APPROVE=1`: Enable auto-approve mode for supported tools
 - `CORTEX_NO_RULES=1`: Skip auto-injecting `AGENTS.md` / `CLAUDE.md` / `.cursorrules`
 - `CORTEX_NO_SAFETY=1`: Skip directory confinement checks (not recommended)
+- `CORTEX_NO_BOOTSTRAP=1`: Skip first-run plugin bootstrap
+
+---
+
+## 7. Updating
+
+```bash
+cd ~/.cortex && git pull && ./install.sh
+```
+
+---
+
+## 8. Troubleshooting
+
+- **`cortex: command not found`**: Add `export PATH="$HOME/.local/bin:$PATH"` to `~/.bashrc` or `~/.zshrc` and reload your shell.
+- **No agent detected**: Run `cortex --list-tools` and install at least one supported AI coding CLI, or pass `--tool <name>`.
+- **Diagnostics**: Run `devx doctor` to check symlinks, skills, and plugin paths.
