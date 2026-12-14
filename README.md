@@ -12,6 +12,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-blue?style=for-the-badge&labelColor=0d1117" alt="AGPL-3.0 License" /></a>
   <img src="https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20WSL-blue?style=for-the-badge&labelColor=0d1117" alt="Platform" />
   <img src="https://img.shields.io/badge/agents-16%20supported-orange?style=for-the-badge&labelColor=0d1117" alt="16 Agents Supported" />
+  <img src="https://img.shields.io/badge/skills-147%20unified-6C63FF?style=for-the-badge&labelColor=0d1117" alt="147 Unified Skills" />
 </p>
 
 ---
